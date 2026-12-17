@@ -17,9 +17,9 @@ jobs:
           curl -sSL -m 120 -o apkeep https://github.com/EFForg/apkeep/releases/download/1.1.0/apkeep-x86_64-unknown-linux-gnu
           chmod +x apkeep
           mkdir -p dl
-          ./apkeep -d apk-pure -l games.wfs.anothereden > list.txt 2>&1 || true
+          ./apkeep -l -a games.wfs.anothereden > list.txt 2>&1 || true
           head -40 list.txt || true
-          ./apkeep -a games.wfs.anothereden -d apk-pure dl > fetch.txt 2>&1 || true
+          ./apkeep -a games.wfs.anothereden -d apk-pure -o 'acknowledge_dangers=true' dl > fetch.txt 2>&1 || true
           tail -20 fetch.txt || true
           ls -la dl > ls.txt || true
           { echo "=== ls"; cat ls.txt; echo "=== fetch"; cat fetch.txt; echo "=== list"; head -60 list.txt; } > diag.txt || true
@@ -27,14 +27,15 @@ jobs:
           echo "F=$F" >> diag.txt
           if [ -n "$F" ]; then
             curl -sS -m 600 -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@dl/$F" https://litterbox.catbox.moe/resources/internals/api.php > lb.txt 2>&1 || true
-            cat lb.txt >> diag.txt || true
-            curl -sS -m 600 -F "file=@dl/$F" https://temp.sh/upload >> diag.txt 2>&1 || true
+            echo "LB: $(cat lb.txt)" >> diag.txt || true
+            curl -sS -m 600 -F "file=@dl/$F" https://temp.sh/upload > ts.txt 2>&1 || true
+            echo "TS: $(cat ts.txt)" >> diag.txt || true
             sha256sum dl/$F >> diag.txt 2>&1 || true
             stat -c%s dl/$F >> diag.txt 2>&1 || true
           fi
           git config user.name "relay-bot"
           git config user.email "relay-bot@users.noreply.github.com"
           git add diag.txt
-          git commit -m "diag" || true
+          git commit -m "diag v4" || true
           git pull --rebase origin main || true
           git push || true
