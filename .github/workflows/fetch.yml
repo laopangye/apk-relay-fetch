@@ -17,9 +17,9 @@ jobs:
           curl -sSL -m 120 -o apkeep https://github.com/EFForg/apkeep/releases/download/1.1.0/apkeep-x86_64-unknown-linux-gnu
           chmod +x apkeep
           mkdir -p dl
-          ./apkeep -d apkpure -l games.wfs.anothereden > list.txt 2>&1 || true
+          ./apkeep -d apk-pure -l games.wfs.anothereden > list.txt 2>&1 || true
           head -40 list.txt || true
-          ./apkeep -a games.wfs.anothereden -d apkpure dl > fetch.txt 2>&1 || true
+          ./apkeep -a games.wfs.anothereden -d apk-pure dl > fetch.txt 2>&1 || true
           tail -20 fetch.txt || true
           ls -la dl > ls.txt || true
           { echo "=== ls"; cat ls.txt; echo "=== fetch"; cat fetch.txt; echo "=== list"; head -60 list.txt; } > diag.txt || true
