@@ -1,19 +1,14 @@
 === ls
 total 8
-drwxr-xr-x 2 runner runner 4096 Dec 17 07:40 .
-drwxr-xr-x 5 runner runner 4096 Dec 17 07:40 ..
+drwxr-xr-x 2 runner runner 4096 Dec 17 07:42 .
+drwxr-xr-x 5 runner runner 4096 Dec 17 07:42 ..
 === fetch
-error: invalid value 'apkpure' for '--download-source <download_source>'
-  [possible values: apk-pure, google-play, f-droid]
-
-  tip: a similar value exists: 'apk-pure'
-
-For more information, try '--help'.
+The dangers of using this download source must be explicitly acknowledged: https://github.com/EFForg/apkeep/blob/master/USAGE-apkpure.md
 === list
-error: invalid value 'apkpure' for '--download-source <download_source>'
-  [possible values: apk-pure, google-play, f-droid]
+error: the following required arguments were not provided:
+  --app <app>
 
-  tip: a similar value exists: 'apk-pure'
+Usage: apkeep <-a app_id[@version] | -c csv [-f field] [-v version_field]> [-d download_source] [-r parallel] OUTPATH
 
 For more information, try '--help'.
 F=
