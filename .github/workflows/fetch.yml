@@ -17,25 +17,23 @@ jobs:
           curl -sSL -m 120 -o apkeep https://github.com/EFForg/apkeep/releases/download/1.1.0/apkeep-x86_64-unknown-linux-gnu
           chmod +x apkeep
           mkdir -p dl
-          ./apkeep -l -a games.wfs.anothereden > list.txt 2>&1 || true
-          head -40 list.txt || true
           ./apkeep -a games.wfs.anothereden -d apk-pure -o 'acknowledge_dangers=true' dl > fetch.txt 2>&1 || true
-          tail -20 fetch.txt || true
-          ls -la dl > ls.txt || true
-          { echo "=== ls"; cat ls.txt; echo "=== fetch"; cat fetch.txt; echo "=== list"; head -60 list.txt; } > diag.txt || true
+          tail -5 fetch.txt || true
           F=$(ls -S dl 2>/dev/null | head -1 || true)
-          echo "F=$F" >> diag.txt
+          echo "F=$F" > diag.txt
           if [ -n "$F" ]; then
-            curl -sS -m 600 -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@dl/$F" https://litterbox.catbox.moe/resources/internals/api.php > lb.txt 2>&1 || true
-            echo "LB: $(cat lb.txt)" >> diag.txt || true
-            curl -sS -m 600 -F "file=@dl/$F" https://temp.sh/upload > ts.txt 2>&1 || true
-            echo "TS: $(cat ts.txt)" >> diag.txt || true
-            sha256sum dl/$F >> diag.txt 2>&1 || true
-            stat -c%s dl/$F >> diag.txt 2>&1 || true
+            curl -sS -m 900 -T "dl/$F" "https://filebin.net/eden3x8k2q/$F" -H "max-days: 3" > fb.txt 2>&1 || true
+            echo "FB: $(head -c 300 fb.txt)" >> diag.txt || true
+            curl -sS -m 900 -F "file=@dl/$F" https://file.io > fio.txt 2>&1 || true
+            echo "FIO: $(head -c 300 fio.txt)" >> diag.txt || true
+            curl -sS -m 120 -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@dl/$F" https://litterbox.catbox.moe/resources/internals/api.php > lb.txt 2>&1 || true
+            echo "LB: $(head -c 300 lb.txt)" >> diag.txt || true
+            sha256sum dl/$F >> diag.txt || true
+            stat -c%s dl/$F >> diag.txt || true
           fi
           git config user.name "relay-bot"
           git config user.email "relay-bot@users.noreply.github.com"
           git add diag.txt
-          git commit -m "diag v4" || true
+          git commit -m "diag v5" || true
           git pull --rebase origin main || true
           git push || true
