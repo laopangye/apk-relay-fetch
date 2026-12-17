@@ -1,0 +1,19 @@
+=== ls
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec 17 07:40 .
+drwxr-xr-x 5 runner runner 4096 Dec 17 07:40 ..
+=== fetch
+error: invalid value 'apkpure' for '--download-source <download_source>'
+  [possible values: apk-pure, google-play, f-droid]
+
+  tip: a similar value exists: 'apk-pure'
+
+For more information, try '--help'.
+=== list
+error: invalid value 'apkpure' for '--download-source <download_source>'
+  [possible values: apk-pure, google-play, f-droid]
+
+  tip: a similar value exists: 'apk-pure'
+
+For more information, try '--help'.
+F=
