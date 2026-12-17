@@ -1,23 +1,22 @@
 F=games.wfs.anothereden.xapk
-FB: {
-    "bin": {
-        "id": "eden3x8k2q",
-        "readonly": false,
-        "bytes": 0,
-        "bytes_readable": "0 B",
-        "files": 0,
-        "updated_at": "2026-12-17T07:54:51.791501Z",
-        "updated_at_relative": "now",
-        "created_at": "2026-12-17T07:54:12.397499Z",
-        "crea
-FIO: curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
-<html>
-<head><title>301 Moved Permanently</title></head>
-<body>
-<center><h1>301 Moved Permanently</h1></center>
-<hr><center>cloudflare</center>
-</body>
-</html>
-LB: <!doctype html><html lang="en"><meta charset="UTF-8"><meta content="nofollow,noarchive,noindex" name="robots"><title>500 | Internal Server Error</title><meta content="width=device-width,initial-scale=1" name="viewport"><meta content="IE=edge" http-equiv="X-UA-Compatible"><meta content="500 | Interna
+Archive:  dl/games.wfs.anothereden.xapk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+ 73975379  1980-00-00 00:00   games.wfs.anothereden.apk
+ApkPure.com
+116351385  1980-00-00 00:00   AssetPack1.apk
+ApkPure.com
+ 23672320  1980-00-00 00:00   config.arm64_v8a.apk
+ApkPure.com
+    45465  1980-00-00 00:00   config.en.apk
+ApkPure.com
+   216451  1980-00-00 00:00   config.xxhdpi.apk
+ApkPure.com
+     2146  1980-00-00 00:00   manifest.json
+ApkPure.com
+---------                     -------
+214263146                     6 files
+--- manifest
+{"xapk_version":2,"package_name":"games.wfs.anothereden","name":"ANOTHER EDEN","version_code":"719","version_name":"3.18.10","min_sdk_version":"24","target_sdk_version":"36","permissions":["android.permission.INTERNET","com.android.vending.BILLING","android.permission.ACCESS_NETWORK_STATE","android.permission.ACCESS_WIFI_STATE","android.permission.WAKE_LOCK","android.permission.RECEIVE_BOOT_COMPLETED","android.permission.VIBRATE","games.wfs.anothereden.permission.C2D_MESSAGE","com.google.android.c2dm.permission.RECEIVE","com.google.android.gms.permission.AD_ID","com.sec.android.provider.badge.permission.READ","com.sec.android.provider.badge.permission.WRITE","com.htc.launcher.permission.READ_SETTINGS","com.htc.launcher.permission.UPDATE_SHORTCUT","com.sonyericsson.home.permission.BROADCAST
 6e5e628e9639aacfb003af0d9fb8d4dc75aa73e7eee1112329c737ade23bcff7  dl/games.wfs.anothereden.xapk
 214263990
