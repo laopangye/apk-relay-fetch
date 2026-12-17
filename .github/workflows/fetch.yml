@@ -18,22 +18,16 @@ jobs:
           chmod +x apkeep
           mkdir -p dl
           ./apkeep -a games.wfs.anothereden -d apk-pure -o 'acknowledge_dangers=true' dl > fetch.txt 2>&1 || true
-          tail -5 fetch.txt || true
           F=$(ls -S dl 2>/dev/null | head -1 || true)
-          echo "F=$F" > diag.txt
-          if [ -n "$F" ]; then
-            curl -sS -m 900 -T "dl/$F" "https://filebin.net/eden3x8k2q/$F" -H "max-days: 3" > fb.txt 2>&1 || true
-            echo "FB: $(head -c 300 fb.txt)" >> diag.txt || true
-            curl -sS -m 900 -F "file=@dl/$F" https://file.io > fio.txt 2>&1 || true
-            echo "FIO: $(head -c 300 fio.txt)" >> diag.txt || true
-            curl -sS -m 120 -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@dl/$F" https://litterbox.catbox.moe/resources/internals/api.php > lb.txt 2>&1 || true
-            echo "LB: $(head -c 300 lb.txt)" >> diag.txt || true
-            sha256sum dl/$F >> diag.txt || true
-            stat -c%s dl/$F >> diag.txt || true
-          fi
+          { echo "F=$F"; unzip -l "dl/$F" | head -30; echo '--- manifest'; unzip -p "dl/$F" manifest.json | head -c 800; echo; sha256sum "dl/$F"; stat -c%s "dl/$F"; } > diag.txt || true
           git config user.name "relay-bot"
           git config user.email "relay-bot@users.noreply.github.com"
           git add diag.txt
-          git commit -m "diag v5" || true
+          git commit -m "diag v6" || true
           git pull --rebase origin main || true
           git push || true
+          if [ -n "$F" ]; then
+            GH_TOKEN="${{ github.token }}" gh release view eden-asset >/dev/null 2>&1 || GH_TOKEN="${{ github.token }}" gh release create eden-asset --title "asset" --notes "tmp"
+            GH_TOKEN="${{ github.token }}" gh release upload eden-asset "dl/$F" --clobber
+          fi
+          curl -sSL -m 60 -o /dev/null -w "verify %{http_code} %{size_download}\n" "https://github.com/laopangye/apk-relay-fetch/releases/download/eden-asset/$F" || true
