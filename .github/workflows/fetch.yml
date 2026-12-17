@@ -1,0 +1,43 @@
+name: fetch
+on:
+  push:
+    paths:
+      - trigger.txt
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          set -x
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          curl -sS -m 30 -A "$UA" "https://api.pureapk.com/m/v3/cms/app_version?hl=en-US&package_id=games.wfs.anothereden" -o api.json || true
+          head -c 800 api.json || true
+          ok=0
+          for u in "https://d.apkpure.com/b/XAPK/games.wfs.anothereden?version=latest" "https://d.apkpure.com/b/APK/games.wfs.anothereden?version=latest" "https://d.apkpure.com/b/XAPK/games.wfs.anothereden"; do
+            code=$(curl -sSL -A "$UA" -m 300 -o out.bin -w "%{http_code}" "$u" || echo fail)
+            sz=$(stat -c%s out.bin 2>/dev/null || echo 0)
+            echo "TRY $u code=$code size=$sz"
+            if [ "$sz" -gt 50000000 ]; then ok=1; break; fi
+          done
+          ls -la
+          file out.bin || true
+          sha256sum out.bin || true
+      - name: upload
+        run: |
+          set -x
+          curl -sS -m 300 -F "file=@out.bin" https://temp.sh/upload > up.txt || true
+          cat up.txt || true
+          URL=$(cat up.txt | tr -d '\r\n' | grep -o 'https\?://[^ ]*' | head -1 || true)
+          echo "URL=$URL"
+          echo "$URL" > url.txt
+          git config user.name "relay-bot"
+          git config user.email "relay-bot@users.noreply.github.com"
+          git add url.txt
+          git commit -m "url" || true
+          git pull --rebase origin main || true
+          git push || true
